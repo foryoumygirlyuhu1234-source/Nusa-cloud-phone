@@ -1,4 +1,5 @@
 package id.nusa.cloudphone
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
@@ -42,7 +43,7 @@ class MainActivity : ComponentActivity() {
 
     fun online(): Boolean {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE)
-                as ConnectivityManager
+            as ConnectivityManager
         return cm.activeNetwork != null
     }
 }
@@ -61,7 +62,7 @@ fun Root() {
 @Composable
 fun Dashboard(openStream: (String) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-            as MainActivity
+        as MainActivity
     val scope = rememberCoroutineScope()
 
     var devices by remember {
@@ -173,7 +174,9 @@ fun Dashboard(openStream: (String) -> Unit) {
                 Card(
                     Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(Color.White)
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color.White
+                    )
                 ) {
                     Column(
                         Modifier.padding(16.dp),
@@ -210,10 +213,14 @@ fun Dashboard(openStream: (String) -> Unit) {
                             if (d.status == "online") {
                                 Button(
                                     onClick = {
-                                        try {
-                                            openStream(Api.streamUrl(d.id))
-                                        } catch (x: Exception) {
-                                            msg = x.message ?: "Gagal membuka perangkat"
+                                        scope.launch {
+                                            try {
+                                                val url = Api.streamUrl(d.id)
+                                                openStream(url)
+                                            } catch (x: Exception) {
+                                                msg = x.message
+                                                    ?: "Gagal membuka perangkat"
+                                            }
                                         }
                                     }
                                 ) {
@@ -281,4 +288,3 @@ fun Player(url: String, close: () -> Unit) {
         }
     }
 }
-
