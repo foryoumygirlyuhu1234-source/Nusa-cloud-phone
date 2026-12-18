@@ -1,0 +1,2 @@
+{"name":"nusa-server","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js"},
+"dependencies":{"express":"^4.19.2","dockerode":"^4.0.2","jsonwebtoken":"^9.0.2","bcryptjs":"^2.4.3","helmet":"^7.1.0","express-rate-limit":"^7.3.1"}}

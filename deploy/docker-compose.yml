@@ -1,0 +1,11 @@
+services:
+  ws-scrcpy:
+    image: scavin/ws-scrcpy
+    ports: ["127.0.0.1:8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    network_mode: host
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile","caddy:/data"]
+volumes: { caddy: {} }
